@@ -1,0 +1,218 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+        <title>FOSDEM 2026 Trip Report</title>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reset.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reveal.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/theme/black.min.css">
+
+        <!-- Theme used for syntax highlighted code -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/plugin/highlight/monokai.min.css">
+    </head>
+    <body>
+        <div class="reveal">
+            <div class="slides">
+                <!-- Slide 1: Title -->
+                <section data-background-image="images/grand_place.jpg" data-background-opacity="0.3">
+                    <h1>FOSDEM 2026</h1>
+                    <h3>Trip Report</h3>
+                    <p>
+                        <small>Highlights & Key Takeaways</small>
+                    </p>
+                </section>
+
+                <!-- Slide 2: Overview -->
+                <section>
+                    <h2>Overview</h2>
+                    <ul>
+                        <li><strong>Event:</strong> FOSDEM 2026</li>
+                        <li><strong>Date:</strong> February 2026</li>
+                        <li><strong>Tracks:</strong> Systems, Virtualization, HPC, OpenStack</li>
+                    </ul>
+                </section>
+
+                <!-- Slide 3: Key Themes -->
+                <section>
+                    <h2>Key Themes</h2>
+                    <p class="fragment fade-up">🤖 AI & Scientific Accelerators</p>
+                    <p class="fragment fade-up">🔬 High Performance Computing (HPC)</p>
+                    <p class="fragment fade-up">⚙️ Systemd & Virtualization</p>
+                    <p class="fragment fade-up">🚀 eBPF (Resilience & Monitoring)</p>
+                </section>
+
+                <!-- AI & ACCELERATORS -->
+                <section>
+                    <section>
+                        <h2>AI & Accelerators</h2>
+                        <p>The convergence of HPC and Machine Learning</p>
+                        <p style="font-size: 0.6em;">(Press Down ↓)</p>
+                    </section>
+
+                    <section>
+                        <h3>Observability for AI</h3>
+                        <p><small>samuel desseaux</small></p>
+                        <ul>
+                            <li>"Cognitive SLIs" for LLM/ML training.</li>
+                            <li>Beyond GPU utilization: Model-aware metrics.</li>
+                            <li>Stack: Victoria Metrics, Grafana, OpenTelemetry.</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h3>Reactant.jl</h3>
+                        <p><small>Mosè Giordano, Jules Merckx</small></p>
+                        <ul>
+                            <li>Julia compiler framework based on MLIR & XLA.</li>
+                            <li>Targets AI hardware (TPUs, GPUs) for scientific models.</li>
+                            <li>Demo: Oceananigans.jl on distributed TPUs.</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h3>ROCm™ on TheRock(s)</h3>
+                        <p><small>Jan-Patrick Lehr</small></p>
+                        <ul>
+                            <li>AMD's open platform for HPC and AI.</li>
+                            <li>Modular SDK with domain-specific add-ons.</li>
+                            <li>"TheRock" build system for component integration.</li>
+                        </ul>
+                    </section>
+                </section>
+
+                <!-- SATURDAY DEEP DIVES -->
+                <section data-background-image="images/atomium.jpg" data-background-opacity="0.2">
+                    <section>
+                        <h2>Saturday Deep Dives</h2>
+                        <p>Systems, Virtualization & Networking</p>
+                        <p style="font-size: 0.6em;">(Press Down ↓)</p>
+                    </section>
+                    
+                    <section>
+                        <h3>VM Integration in systemd</h3>
+                        <p><small>Lennart Poettering</small></p>
+                        <ul>
+                            <li>New integrations for better VMM/Guest interaction.</li>
+                            <li>Credential passing via SMBIOS.</li>
+                            <li>AF_VSOCK for seamless SSH & Logging.</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h3>Optimizing eBPF Loading</h3>
+                        <p><small>Dylan Reimerink</small></p>
+                        <ul>
+                            <li>Using "Reachability Analysis" to remove dead code.</li>
+                            <li>Solves kernel map limit issues.</li>
+                            <li>Crucial for large projects like Cilium.</li>
+                        </ul>
+                    </section>
+                </section>
+
+                <!-- SUNDAY HPC TRACK -->
+                <section>
+                    <section>
+                        <h2>Sunday: HPC Track</h2>
+                        <p>Spent most of the day here helping out.</p>
+                        <p style="font-size: 0.6em;">(Press Down ↓)</p>
+                    </section>
+
+                    <section>
+                        <h3>Zero‑Touch HPC Nodes</h3>
+                        <p><small>Erich Birngruber, Ümit Seren, Leon Schwarzäugl</small></p>
+                        <ul>
+                            <li>Pipeline for self-configuring SLURM clusters.</li>
+                            <li>Uses NetBox (DCIM), Tofu (Provisioning), Packer (Images).</li>
+                            <li>Zero manual intervention from rack to running jobs.</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h3>Package Management for Users</h3>
+                        <p><small>Ludovic Courtès</small></p>
+                        <ul>
+                            <li>Empowering HPC users to deploy software.</li>
+                            <li>Tools: EasyBuild, Spack, Guix, Apptainer.</li>
+                            <li>Guix-HPC: Reproducible, rootless package management.</li>
+                        </ul>
+                    </section>
+                    
+                    <section>
+                        <h3>Monitoring Energy & Emissions (CEEMS)</h3>
+                        <p><small>Mahendra Paipuri</small></p>
+                        <ul>
+                            <li>Tracking energy/carbon of user jobs.</li>
+                            <li>Supports SLURM, OpenStack, Kubernetes.</li>
+                            <li>Uses eBPF & Linux perf for real-time monitoring.</li>
+                        </ul>
+                    </section>
+                </section>
+
+                <!-- SUNDAY OPENSTACK BOF -->
+                <section>
+                    <section>
+                        <h2>Sunday: OpenStack BoF</h2>
+                        <p>Attended around noon (~1 hour)</p>
+                        <p style="font-size: 0.6em;">(Press Down ↓)</p>
+                    </section>
+
+                    <section>
+                        <h3>Attendance & Usage</h3>
+                        <ul>
+                            <li>~20 attendees (mostly Operators).</li>
+                            <li><strong>Deployment:</strong> Kolla-Ansible is dominant (8 users).</li>
+                            <li><strong>Networking:</strong> OVN (12) leads over OVS (9).</li>
+                            <li><strong>Versions:</strong> Strong shift to modern releases (Caracal: 9).</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h3>Key Discussions & Pain Points</h3>
+                        <ul>
+                            <li><strong>RBAC Migration:</strong> "Scary", holding some back on old versions.</li>
+                            <li><strong>Live Migration:</strong> Sync issues between Cinder & Nova.</li>
+                            <li><strong>Octavia:</strong> AZ scheduling & concurrency issues.</li>
+                            <li><strong>Community:</strong> Volunteers needed for OpenInfra Days.</li>
+                        </ul>
+                    </section>
+                </section>
+
+                <!-- Slide 5: Takeaways -->
+                <section>
+                    <h2>Actionable Takeaways</h2>
+                    <ul>
+                        <li><strong>Systemd:</strong> Investigate <code>systemd-creds</code>.</li>
+                        <li><strong>eBPF:</strong> Review loading strategies for resilience.</li>
+                        <li><strong>HPC:</strong> Explore "Zero-Touch" provisioning with Tofu/NetBox.</li>
+                        <li><strong>OpenStack:</strong> Prepare for RBAC migration challenges.</li>
+                    </ul>
+                </section>
+
+                <!-- Slide 6: Conclusion -->
+                <section data-background-image="images/beer.jpg" data-background-opacity="0.4">
+                    <h2>Thank You</h2>
+                    <p>Questions?</p>
+                </section>
+
+            </div>
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reveal.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/plugin/notes/notes.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/plugin/markdown/markdown.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/plugin/highlight/highlight.min.js"></script>
+        <script>
+            // More info about initialization & config:
+            // - https://revealjs.com/initialization/
+            // - https://revealjs.com/config/
+            Reveal.initialize({
+                hash: true,
+                // Learn about plugins: https://revealjs.com/plugins/
+                plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
+            });
+        </script>
+    </body>
+</html>
